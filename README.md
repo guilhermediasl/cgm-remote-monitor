@@ -228,6 +228,30 @@ Once you've installed Nightscout, you can access API documentation by loading `/
   * Juice Box corrections in a year: `http://localhost:1337/api/v1/treatments.json?count=1000&find[carbs]=15&find[eventType]=Carb+Correction&find[created_at][$gte]=2015`
   * Boluses over 2U: `http://localhost:1337/api/v1/treatments.json?find[insulin][$gte]=2`
 
+### Glucose Plot SVG Endpoint (lightweight)
+
+Provides a very small SVG line chart of recent glucose values without launching a browser. Useful for embedding in dashboards or bots.
+
+Endpoint:
+`/api/v1/plot?minutes=180&width=800&height=480&points=72&theme=dark&secret=YOUR_SECRET`
+
+Parameters (optional):
+- `minutes` time window (default 180, max 1440)
+- `width` SVG width (default 800, max 2000)
+- `height` SVG height (default 480, max 1200)
+- `points` max points to plot (default 72, max 500)
+- `theme=dark` for dark background (omit for light)
+
+Security: same as entries API (`api:entries:read` via API secret or token).
+
+Markers:
+- Orange square = carbs (carbs grams in tooltip)
+- Blue circle = insulin bolus (units in tooltip)
+- Green triangle = exercise event
+
+Returns: `image/svg+xml` with glucose trace, hourly ticks, and markers; `No data` if no SGVs in range.
+
+
 The API is Swagger enabled, so you can generate client code to make working with the API easy.
 To learn more about the Nightscout API, visit https://YOUR-SITE.com/api-docs/ or review [swagger.yaml](lib/server/swagger.yaml).
 
